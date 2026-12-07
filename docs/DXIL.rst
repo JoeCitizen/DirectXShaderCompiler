@@ -2698,7 +2698,11 @@ Returns the first 0 from the MSB if the number is negative, else the first 1 fro
 Fma
 ~~~
 
-Fused multiply-add. This operation is only defined in double precision.
+Fused multiply-add: a * b + c computed with a single rounding, so the product
+a * b is not rounded before c is added. Unlike FMad, Fma is never split into a
+separate multiply and add, whether or not the operation is precise.
+Defined for double precision, and for single precision in the experimental
+(preview) shader model.
 Fma(a,b,c) = a * b + c
 
 Frc
@@ -3334,6 +3338,7 @@ INSTR.EVALINTERPOLATIONMODE                           Interpolation mode on %0 u
 INSTR.EXPDXILOPCODEREQUIRESEXPSM                      Use of experimental DXILOpCode requires an experimental shader model.
 INSTR.EXTRACTVALUE                                    ExtractValue should only be used on dxil struct types and cmpxchg.
 INSTR.FAILTORESLOVETGSMPOINTER                        TGSM pointers must originate from an unambiguous TGSM global variable.
+INSTR.FMAOVERLOADREQUIRESEXPSM                        Fma with a non-double overload requires an experimental shader model.
 INSTR.GATHERLEVELCHANNEL                              gather with an explicit LOD requires an immediate channel in the range 0 to 3.
 INSTR.GATHERLEVELOFFSET                               gather with an explicit LOD requires offsets that are undef or 0.
 INSTR.HANDLENOTFROMCREATEHANDLE                       Resource handle should returned by createHandle.

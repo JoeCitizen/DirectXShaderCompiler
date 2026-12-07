@@ -11090,7 +11090,9 @@ SpirvEmitter::processIntrinsicCallExpr(const CallExpr *callExpr) {
     INTRINSIC_OP_CASE(exp2, Exp2, true);
     INTRINSIC_OP_CASE(faceforward, FaceForward, false);
     INTRINSIC_OP_CASE(floor, Floor, true);
-    INTRINSIC_OP_CASE(fma, Fma, true);
+  case hlsl::IntrinsicOp::IOP_fma:
+    retVal = processIntrinsicFma(callExpr, srcLoc, srcRange);
+    break;
     INTRINSIC_OP_CASE(frac, Fract, true);
     INTRINSIC_OP_CASE(length, Length, false);
     INTRINSIC_OP_CASE(lerp, FMix, true);
@@ -12377,6 +12379,47 @@ SpirvInstruction *SpirvEmitter::processIntrinsicModf(const CallExpr *callExpr) {
   emitError("invalid argument type passed to Modf intrinsic function",
             callExpr->getExprLoc());
   return nullptr;
+}
+
+SpirvInstruction *SpirvEmitter::processIntrinsicFma(const CallExpr *callExpr,
+                                                    SourceLocation loc,
+                                                    SourceRange range) {
+  // fma(double) keeps using GLSL.std.450 Fma. The single-precision overload
+  // must be fused (one rounding), which GLSL.std.450 Fma doesn't guarantee on
+  // Vulkan, so it uses OpFmaKHR from SPV_KHR_fma.
+  const QualType argType = callExpr->getArg(0)->getType();
+  if (getElementType(astContext, argType)
+          ->isSpecificBuiltinType(BuiltinType::Double))
+    return processIntrinsicUsingGLSLInst(callExpr, GLSLstd450::GLSLstd450Fma,
+                                         /*actPerRowForMatrices*/ true, loc,
+                                         range);
+
+  SpirvInstruction *arg0Instr = doExpr(callExpr->getArg(0));
+  SpirvInstruction *arg1Instr = doExpr(callExpr->getArg(1));
+  SpirvInstruction *arg2Instr = doExpr(callExpr->getArg(2));
+  const uint32_t capabilities[] = {uint32_t(spv::Capability::FMAKHR)};
+  const llvm::StringRef extensions[] = {"SPV_KHR_fma"};
+  const auto createFma = [&](QualType type, SpirvInstruction *a,
+                             SpirvInstruction *b, SpirvInstruction *c) {
+    SpirvInstruction *operands[] = {a, b, c};
+    return spvBuilder.createSpirvIntrInstExt(uint32_t(spv::Op::OpFmaKHR), type,
+                                             operands, extensions,
+                                             /*instSet*/ "", capabilities, loc);
+  };
+
+  if (isMxNMatrix(argType)) {
+    const auto actOnEachVec = [&](uint32_t index, QualType inType,
+                                  QualType outType, SpirvInstruction *arg0Row) {
+      auto *arg1Row = spvBuilder.createCompositeExtract(inType, arg1Instr,
+                                                        {index}, loc, range);
+      auto *arg2Row = spvBuilder.createCompositeExtract(inType, arg2Instr,
+                                                        {index}, loc, range);
+      return createFma(outType, arg0Row, arg1Row, arg2Row);
+    };
+    return processEachVectorInMatrix(callExpr->getArg(0), arg0Instr,
+                                     actOnEachVec, loc, range);
+  }
+  return createFma(argType, arg0Instr, arg1Instr, arg2Instr);
 }
 
 SpirvInstruction *SpirvEmitter::processIntrinsicMad(const CallExpr *callExpr) {

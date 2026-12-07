@@ -448,8 +448,8 @@ static const OP::OpCodeProperty CoreOps_OpCodeProps[] = {
      "tertiary",
      Attribute::ReadNone,
      1,
-     {{0x404}},
-     {{0x4}}}, // Overloads: d<d
+     {{0x406}},
+     {{0x6}}}, // Overloads: fd<fd
 
     // Tertiary int
     {OC::IMad,

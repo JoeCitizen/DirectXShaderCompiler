@@ -673,6 +673,10 @@ private:
   SpirvInstruction *
   processIntrinsicFinishedCrossGroupSharing(const CXXMemberCallExpr *callExpr);
 
+  /// Processes the 'fma' intrinsic function.
+  SpirvInstruction *processIntrinsicFma(const CallExpr *, SourceLocation,
+                                        SourceRange);
+
   /// Processes the 'mad' intrinsic function.
   SpirvInstruction *processIntrinsicMad(const CallExpr *);
 

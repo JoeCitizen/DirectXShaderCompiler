@@ -3106,6 +3106,12 @@ static void ValidateDxilOperationCallInProfile(CallInst *CI,
   case DXIL::OpCode::DerivCoarseY:
     ValidateImmOperandForMathDxilOp(CI, Opcode, ValCtx);
     break;
+  // Only the double overload of Fma exists on released shader models.
+  case DXIL::OpCode::Fma:
+    if (!CI->getType()->getScalarType()->isDoubleTy() &&
+        !(pSM && pSM->IsPreReleaseShaderModel()))
+      ValCtx.EmitInstrError(CI, ValidationRule::InstrFmaOverloadRequiresExpSM);
+    break;
   // Resource validation.
   case DXIL::OpCode::GetDimensions:
   case DXIL::OpCode::CalculateLOD:

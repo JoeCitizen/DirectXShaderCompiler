@@ -146,7 +146,11 @@ Returns the first 0 from the MSB if the number is negative, else the first 1 fro
 
 * Inst: Fma - fused multiply-add
 
-Fused multiply-add. This operation is only defined in double precision.
+Fused multiply-add: a * b + c computed with a single rounding, so the product
+a * b is not rounded before c is added. Unlike FMad, Fma is never split into a
+separate multiply and add, whether or not the operation is precise.
+Defined for double precision, and for single precision in the experimental
+(preview) shader model.
 Fma(a,b,c) = a * b + c
 
 * Inst: FMad - floating point multiply & add
