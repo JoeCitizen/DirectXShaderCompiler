@@ -27,9 +27,10 @@ void asfloat_16()
 export
 double InvalidAfterValidIntrins(double d1, double d2, double d3,
                                 float f1, float f2, float f3) {
-  // This is valid and would let the next, invalid call slip through
+  // This is valid and would let the next, invalid call slip through.
+  // fma has double and float overloads; mixing the two matches neither.
   double ret = fma(d1, d2, d3);
-  ret += fma(f1, f2, f3);
+  ret += fma(f1, f2, d3);
   return ret;
 }
 

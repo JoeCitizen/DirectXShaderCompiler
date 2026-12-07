@@ -1988,14 +1988,14 @@ class db_dxil(object):
             "Fma",
             "Tertiary",
             "performs a fused multiply add (FMA) of the form a * b + c",
-            "d<",
+            "fd<",
             "rn",
             [
                 db_dxil_param(
                     0,
                     "$o",
                     "",
-                    "the double-precision fused multiply-addition of parameters a * b + c, accurate to 0.5 units of least precision (ULP)",
+                    "the fused multiply-addition of parameters a * b + c, computed with a single rounding (accurate to 0.5 units of least precision (ULP))",
                 ),
                 db_dxil_param(2, "$o", "a", "first value for FMA, the first factor"),
                 db_dxil_param(3, "$o", "b", "second value for FMA, the second factor"),
@@ -8353,6 +8353,13 @@ class db_dxil(object):
         self.add_valrule(
             "Instr.ExpDXILOpCodeRequiresExpSM",
             "Use of experimental DXILOpCode requires an experimental shader model.",
+        )
+        # The f32 overload of Fma is new; overload legality isn't shader-model
+        # aware, so it's checked separately. PROPOSAL-FORK: gated on the preview
+        # shader model until a release shader model is assigned.
+        self.add_valrule(
+            "Instr.FmaOverloadRequiresExpSM",
+            "Fma with a non-double overload requires an experimental shader model.",
         )
         self.add_valrule(
             "Instr.IllegalDXILOpFunction",
