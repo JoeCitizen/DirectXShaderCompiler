@@ -604,6 +604,29 @@ $match<0, -1> void<4> [[]] GatherCmpAlpha(in sampler_cmp s, in float<2> x, in fl
 $match<0, -1> void<4> [[ro]] GatherRaw(in sampler s, in float<2> x);
 $match<0, -1> void<4> [[ro]] GatherRaw(in sampler s, in float<2> x, in int<2> o);
 $match<0, -1> void<4> [[]] GatherRaw(in sampler s, in float<2> x, in int<2> o, out uint_only status);
+// PROPOSAL-FORK: GatherLevel (preview SM only).
+$match<0, -1> void<4> [[ro,min_sm=6.11]] GatherLevel(in sampler s, in float<2> x, in float lod);
+$match<0, -1> void<4> [[min_sm=6.11]] GatherLevel(in sampler s, in float<2> x, in float lod, out uint_only status);
+$match<0, -1> void<4> [[ro,min_sm=6.11]] GatherLevelRed(in sampler s, in float<2> x, in float lod);
+$match<0, -1> void<4> [[min_sm=6.11]] GatherLevelRed(in sampler s, in float<2> x, in float lod, out uint_only status);
+$match<0, -1> void<4> [[ro,min_sm=6.11]] GatherLevelGreen(in sampler s, in float<2> x, in float lod);
+$match<0, -1> void<4> [[min_sm=6.11]] GatherLevelGreen(in sampler s, in float<2> x, in float lod, out uint_only status);
+$match<0, -1> void<4> [[ro,min_sm=6.11]] GatherLevelBlue(in sampler s, in float<2> x, in float lod);
+$match<0, -1> void<4> [[min_sm=6.11]] GatherLevelBlue(in sampler s, in float<2> x, in float lod, out uint_only status);
+$match<0, -1> void<4> [[ro,min_sm=6.11]] GatherLevelAlpha(in sampler s, in float<2> x, in float lod);
+$match<0, -1> void<4> [[min_sm=6.11]] GatherLevelAlpha(in sampler s, in float<2> x, in float lod, out uint_only status);
+$match<0, -1> void<4> [[ro,min_sm=6.11]] GatherCmpLevel(in sampler_cmp s, in float<2> x, in float compareValue, in float lod);
+$match<0, -1> void<4> [[min_sm=6.11]] GatherCmpLevel(in sampler_cmp s, in float<2> x, in float compareValue, in float lod, out uint_only status);
+$match<0, -1> void<4> [[ro,min_sm=6.11]] GatherCmpLevelRed(in sampler_cmp s, in float<2> x, in float compareValue, in float lod);
+$match<0, -1> void<4> [[min_sm=6.11]] GatherCmpLevelRed(in sampler_cmp s, in float<2> x, in float compareValue, in float lod, out uint_only status);
+$match<0, -1> void<4> [[ro,min_sm=6.11]] GatherCmpLevelGreen(in sampler_cmp s, in float<2> x, in float compareValue, in float lod);
+$match<0, -1> void<4> [[min_sm=6.11]] GatherCmpLevelGreen(in sampler_cmp s, in float<2> x, in float compareValue, in float lod, out uint_only status);
+$match<0, -1> void<4> [[ro,min_sm=6.11]] GatherCmpLevelBlue(in sampler_cmp s, in float<2> x, in float compareValue, in float lod);
+$match<0, -1> void<4> [[min_sm=6.11]] GatherCmpLevelBlue(in sampler_cmp s, in float<2> x, in float compareValue, in float lod, out uint_only status);
+$match<0, -1> void<4> [[ro,min_sm=6.11]] GatherCmpLevelAlpha(in sampler_cmp s, in float<2> x, in float compareValue, in float lod);
+$match<0, -1> void<4> [[min_sm=6.11]] GatherCmpLevelAlpha(in sampler_cmp s, in float<2> x, in float compareValue, in float lod, out uint_only status);
+$match<0, -1> void<4> [[ro,min_sm=6.11]] GatherRawLevel(in sampler s, in float<2> x, in float lod);
+$match<0, -1> void<4> [[min_sm=6.11]] GatherRawLevel(in sampler s, in float<2> x, in float lod, out uint_only status);
 } namespace
 
 namespace Texture2DMSMethods {
@@ -710,6 +733,29 @@ $match<0, -1> void<4> [[]] GatherCmpAlpha(in sampler_cmp s, in float<3> x, in fl
 $match<0, -1> void<4> [[ro]] GatherRaw(in sampler s, in float<3> x);
 $match<0, -1> void<4> [[ro]] GatherRaw(in sampler s, in float<3> x, in int<2> o);
 $match<0, -1> void<4> [[]] GatherRaw(in sampler s, in float<3> x, in int<2> o, out uint_only status);
+// PROPOSAL-FORK: GatherLevel (preview SM only).
+$match<0, -1> void<4> [[ro,min_sm=6.11]] GatherLevel(in sampler s, in float<3> x, in float lod);
+$match<0, -1> void<4> [[min_sm=6.11]] GatherLevel(in sampler s, in float<3> x, in float lod, out uint_only status);
+$match<0, -1> void<4> [[ro,min_sm=6.11]] GatherLevelRed(in sampler s, in float<3> x, in float lod);
+$match<0, -1> void<4> [[min_sm=6.11]] GatherLevelRed(in sampler s, in float<3> x, in float lod, out uint_only status);
+$match<0, -1> void<4> [[ro,min_sm=6.11]] GatherLevelGreen(in sampler s, in float<3> x, in float lod);
+$match<0, -1> void<4> [[min_sm=6.11]] GatherLevelGreen(in sampler s, in float<3> x, in float lod, out uint_only status);
+$match<0, -1> void<4> [[ro,min_sm=6.11]] GatherLevelBlue(in sampler s, in float<3> x, in float lod);
+$match<0, -1> void<4> [[min_sm=6.11]] GatherLevelBlue(in sampler s, in float<3> x, in float lod, out uint_only status);
+$match<0, -1> void<4> [[ro,min_sm=6.11]] GatherLevelAlpha(in sampler s, in float<3> x, in float lod);
+$match<0, -1> void<4> [[min_sm=6.11]] GatherLevelAlpha(in sampler s, in float<3> x, in float lod, out uint_only status);
+$match<0, -1> void<4> [[ro,min_sm=6.11]] GatherCmpLevel(in sampler_cmp s, in float<3> x, in float compareValue, in float lod);
+$match<0, -1> void<4> [[min_sm=6.11]] GatherCmpLevel(in sampler_cmp s, in float<3> x, in float compareValue, in float lod, out uint_only status);
+$match<0, -1> void<4> [[ro,min_sm=6.11]] GatherCmpLevelRed(in sampler_cmp s, in float<3> x, in float compareValue, in float lod);
+$match<0, -1> void<4> [[min_sm=6.11]] GatherCmpLevelRed(in sampler_cmp s, in float<3> x, in float compareValue, in float lod, out uint_only status);
+$match<0, -1> void<4> [[ro,min_sm=6.11]] GatherCmpLevelGreen(in sampler_cmp s, in float<3> x, in float compareValue, in float lod);
+$match<0, -1> void<4> [[min_sm=6.11]] GatherCmpLevelGreen(in sampler_cmp s, in float<3> x, in float compareValue, in float lod, out uint_only status);
+$match<0, -1> void<4> [[ro,min_sm=6.11]] GatherCmpLevelBlue(in sampler_cmp s, in float<3> x, in float compareValue, in float lod);
+$match<0, -1> void<4> [[min_sm=6.11]] GatherCmpLevelBlue(in sampler_cmp s, in float<3> x, in float compareValue, in float lod, out uint_only status);
+$match<0, -1> void<4> [[ro,min_sm=6.11]] GatherCmpLevelAlpha(in sampler_cmp s, in float<3> x, in float compareValue, in float lod);
+$match<0, -1> void<4> [[min_sm=6.11]] GatherCmpLevelAlpha(in sampler_cmp s, in float<3> x, in float compareValue, in float lod, out uint_only status);
+$match<0, -1> void<4> [[ro,min_sm=6.11]] GatherRawLevel(in sampler s, in float<3> x, in float lod);
+$match<0, -1> void<4> [[min_sm=6.11]] GatherRawLevel(in sampler s, in float<3> x, in float lod, out uint_only status);
 } namespace
 
 namespace Texture2DArrayMSMethods {
@@ -803,6 +849,27 @@ $match<0, -1> void<4> [[]] GatherCmpRed(in sampler_cmp s, in float<3> x, in floa
 $match<0, -1> void<4> [[]] GatherCmpGreen(in sampler_cmp s, in float<3> x, in float compareValue, out uint_only status) : texcube_t_gather_comp_green_s;
 $match<0, -1> void<4> [[]] GatherCmpBlue(in sampler_cmp s, in float<3> x, in float compareValue, out uint_only status) : texcube_t_gather_comp_blue_s;
 $match<0, -1> void<4> [[]] GatherCmpAlpha(in sampler_cmp s, in float<3> x, in float compareValue, out uint_only status) : texcube_t_gather_comp_alpha_s;
+// PROPOSAL-FORK: GatherLevel (preview SM only).
+$match<0, -1> void<4> [[ro,min_sm=6.11]] GatherLevel(in sampler s, in float<3> x, in float lod);
+$match<0, -1> void<4> [[min_sm=6.11]] GatherLevel(in sampler s, in float<3> x, in float lod, out uint_only status);
+$match<0, -1> void<4> [[ro,min_sm=6.11]] GatherLevelRed(in sampler s, in float<3> x, in float lod);
+$match<0, -1> void<4> [[min_sm=6.11]] GatherLevelRed(in sampler s, in float<3> x, in float lod, out uint_only status);
+$match<0, -1> void<4> [[ro,min_sm=6.11]] GatherLevelGreen(in sampler s, in float<3> x, in float lod);
+$match<0, -1> void<4> [[min_sm=6.11]] GatherLevelGreen(in sampler s, in float<3> x, in float lod, out uint_only status);
+$match<0, -1> void<4> [[ro,min_sm=6.11]] GatherLevelBlue(in sampler s, in float<3> x, in float lod);
+$match<0, -1> void<4> [[min_sm=6.11]] GatherLevelBlue(in sampler s, in float<3> x, in float lod, out uint_only status);
+$match<0, -1> void<4> [[ro,min_sm=6.11]] GatherLevelAlpha(in sampler s, in float<3> x, in float lod);
+$match<0, -1> void<4> [[min_sm=6.11]] GatherLevelAlpha(in sampler s, in float<3> x, in float lod, out uint_only status);
+$match<0, -1> void<4> [[ro,min_sm=6.11]] GatherCmpLevel(in sampler_cmp s, in float<3> x, in float compareValue, in float lod);
+$match<0, -1> void<4> [[min_sm=6.11]] GatherCmpLevel(in sampler_cmp s, in float<3> x, in float compareValue, in float lod, out uint_only status);
+$match<0, -1> void<4> [[ro,min_sm=6.11]] GatherCmpLevelRed(in sampler_cmp s, in float<3> x, in float compareValue, in float lod);
+$match<0, -1> void<4> [[min_sm=6.11]] GatherCmpLevelRed(in sampler_cmp s, in float<3> x, in float compareValue, in float lod, out uint_only status);
+$match<0, -1> void<4> [[ro,min_sm=6.11]] GatherCmpLevelGreen(in sampler_cmp s, in float<3> x, in float compareValue, in float lod);
+$match<0, -1> void<4> [[min_sm=6.11]] GatherCmpLevelGreen(in sampler_cmp s, in float<3> x, in float compareValue, in float lod, out uint_only status);
+$match<0, -1> void<4> [[ro,min_sm=6.11]] GatherCmpLevelBlue(in sampler_cmp s, in float<3> x, in float compareValue, in float lod);
+$match<0, -1> void<4> [[min_sm=6.11]] GatherCmpLevelBlue(in sampler_cmp s, in float<3> x, in float compareValue, in float lod, out uint_only status);
+$match<0, -1> void<4> [[ro,min_sm=6.11]] GatherCmpLevelAlpha(in sampler_cmp s, in float<3> x, in float compareValue, in float lod);
+$match<0, -1> void<4> [[min_sm=6.11]] GatherCmpLevelAlpha(in sampler_cmp s, in float<3> x, in float compareValue, in float lod, out uint_only status);
 } namespace
 
 namespace TextureCUBEArrayMethods {
@@ -857,6 +924,27 @@ $match<0, -1> void<4> [[]] GatherCmpRed(in sampler_cmp s, in float<4> x, in floa
 $match<0, -1> void<4> [[]] GatherCmpGreen(in sampler_cmp s, in float<4> x, in float compareValue, out uint_only status) : texcube_t_gather_comp_green_array_s;
 $match<0, -1> void<4> [[]] GatherCmpBlue(in sampler_cmp s, in float<4> x, in float compareValue, out uint_only status) : texcube_t_gather_comp_blue_array_s;
 $match<0, -1> void<4> [[]] GatherCmpAlpha(in sampler_cmp s, in float<4> x, in float compareValue, out uint_only status) : texcube_t_gather_comp_alpha_array_s;
+// PROPOSAL-FORK: GatherLevel (preview SM only).
+$match<0, -1> void<4> [[ro,min_sm=6.11]] GatherLevel(in sampler s, in float<4> x, in float lod);
+$match<0, -1> void<4> [[min_sm=6.11]] GatherLevel(in sampler s, in float<4> x, in float lod, out uint_only status);
+$match<0, -1> void<4> [[ro,min_sm=6.11]] GatherLevelRed(in sampler s, in float<4> x, in float lod);
+$match<0, -1> void<4> [[min_sm=6.11]] GatherLevelRed(in sampler s, in float<4> x, in float lod, out uint_only status);
+$match<0, -1> void<4> [[ro,min_sm=6.11]] GatherLevelGreen(in sampler s, in float<4> x, in float lod);
+$match<0, -1> void<4> [[min_sm=6.11]] GatherLevelGreen(in sampler s, in float<4> x, in float lod, out uint_only status);
+$match<0, -1> void<4> [[ro,min_sm=6.11]] GatherLevelBlue(in sampler s, in float<4> x, in float lod);
+$match<0, -1> void<4> [[min_sm=6.11]] GatherLevelBlue(in sampler s, in float<4> x, in float lod, out uint_only status);
+$match<0, -1> void<4> [[ro,min_sm=6.11]] GatherLevelAlpha(in sampler s, in float<4> x, in float lod);
+$match<0, -1> void<4> [[min_sm=6.11]] GatherLevelAlpha(in sampler s, in float<4> x, in float lod, out uint_only status);
+$match<0, -1> void<4> [[ro,min_sm=6.11]] GatherCmpLevel(in sampler_cmp s, in float<4> x, in float compareValue, in float lod);
+$match<0, -1> void<4> [[min_sm=6.11]] GatherCmpLevel(in sampler_cmp s, in float<4> x, in float compareValue, in float lod, out uint_only status);
+$match<0, -1> void<4> [[ro,min_sm=6.11]] GatherCmpLevelRed(in sampler_cmp s, in float<4> x, in float compareValue, in float lod);
+$match<0, -1> void<4> [[min_sm=6.11]] GatherCmpLevelRed(in sampler_cmp s, in float<4> x, in float compareValue, in float lod, out uint_only status);
+$match<0, -1> void<4> [[ro,min_sm=6.11]] GatherCmpLevelGreen(in sampler_cmp s, in float<4> x, in float compareValue, in float lod);
+$match<0, -1> void<4> [[min_sm=6.11]] GatherCmpLevelGreen(in sampler_cmp s, in float<4> x, in float compareValue, in float lod, out uint_only status);
+$match<0, -1> void<4> [[ro,min_sm=6.11]] GatherCmpLevelBlue(in sampler_cmp s, in float<4> x, in float compareValue, in float lod);
+$match<0, -1> void<4> [[min_sm=6.11]] GatherCmpLevelBlue(in sampler_cmp s, in float<4> x, in float compareValue, in float lod, out uint_only status);
+$match<0, -1> void<4> [[ro,min_sm=6.11]] GatherCmpLevelAlpha(in sampler_cmp s, in float<4> x, in float compareValue, in float lod);
+$match<0, -1> void<4> [[min_sm=6.11]] GatherCmpLevelAlpha(in sampler_cmp s, in float<4> x, in float compareValue, in float lod, out uint_only status);
 } namespace
 
 namespace BufferMethods {

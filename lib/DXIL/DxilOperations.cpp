@@ -3283,6 +3283,776 @@ static const OP::OpCodeProperty ExperimentalOps_OpCodeProps[] = {
      0,
      {},
      {}}, // Overloads: v
+    {OC::ReservedUpstreamGap0,
+     "ReservedUpstreamGap0",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap1,
+     "ReservedUpstreamGap1",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap2,
+     "ReservedUpstreamGap2",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap3,
+     "ReservedUpstreamGap3",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap4,
+     "ReservedUpstreamGap4",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap5,
+     "ReservedUpstreamGap5",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap6,
+     "ReservedUpstreamGap6",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap7,
+     "ReservedUpstreamGap7",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap8,
+     "ReservedUpstreamGap8",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap9,
+     "ReservedUpstreamGap9",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap10,
+     "ReservedUpstreamGap10",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap11,
+     "ReservedUpstreamGap11",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap12,
+     "ReservedUpstreamGap12",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap13,
+     "ReservedUpstreamGap13",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap14,
+     "ReservedUpstreamGap14",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap15,
+     "ReservedUpstreamGap15",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap16,
+     "ReservedUpstreamGap16",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap17,
+     "ReservedUpstreamGap17",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap18,
+     "ReservedUpstreamGap18",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap19,
+     "ReservedUpstreamGap19",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap20,
+     "ReservedUpstreamGap20",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap21,
+     "ReservedUpstreamGap21",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap22,
+     "ReservedUpstreamGap22",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap23,
+     "ReservedUpstreamGap23",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap24,
+     "ReservedUpstreamGap24",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap25,
+     "ReservedUpstreamGap25",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap26,
+     "ReservedUpstreamGap26",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap27,
+     "ReservedUpstreamGap27",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap28,
+     "ReservedUpstreamGap28",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap29,
+     "ReservedUpstreamGap29",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap30,
+     "ReservedUpstreamGap30",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap31,
+     "ReservedUpstreamGap31",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap32,
+     "ReservedUpstreamGap32",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap33,
+     "ReservedUpstreamGap33",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap34,
+     "ReservedUpstreamGap34",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap35,
+     "ReservedUpstreamGap35",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap36,
+     "ReservedUpstreamGap36",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap37,
+     "ReservedUpstreamGap37",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap38,
+     "ReservedUpstreamGap38",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap39,
+     "ReservedUpstreamGap39",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap40,
+     "ReservedUpstreamGap40",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap41,
+     "ReservedUpstreamGap41",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap42,
+     "ReservedUpstreamGap42",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap43,
+     "ReservedUpstreamGap43",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap44,
+     "ReservedUpstreamGap44",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap45,
+     "ReservedUpstreamGap45",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap46,
+     "ReservedUpstreamGap46",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap47,
+     "ReservedUpstreamGap47",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap48,
+     "ReservedUpstreamGap48",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap49,
+     "ReservedUpstreamGap49",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap50,
+     "ReservedUpstreamGap50",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap51,
+     "ReservedUpstreamGap51",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap52,
+     "ReservedUpstreamGap52",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap53,
+     "ReservedUpstreamGap53",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap54,
+     "ReservedUpstreamGap54",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap55,
+     "ReservedUpstreamGap55",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap56,
+     "ReservedUpstreamGap56",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap57,
+     "ReservedUpstreamGap57",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap58,
+     "ReservedUpstreamGap58",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap59,
+     "ReservedUpstreamGap59",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap60,
+     "ReservedUpstreamGap60",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap61,
+     "ReservedUpstreamGap61",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap62,
+     "ReservedUpstreamGap62",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap63,
+     "ReservedUpstreamGap63",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap64,
+     "ReservedUpstreamGap64",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap65,
+     "ReservedUpstreamGap65",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap66,
+     "ReservedUpstreamGap66",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap67,
+     "ReservedUpstreamGap67",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap68,
+     "ReservedUpstreamGap68",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap69,
+     "ReservedUpstreamGap69",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap70,
+     "ReservedUpstreamGap70",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap71,
+     "ReservedUpstreamGap71",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap72,
+     "ReservedUpstreamGap72",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap73,
+     "ReservedUpstreamGap73",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap74,
+     "ReservedUpstreamGap74",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap75,
+     "ReservedUpstreamGap75",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap76,
+     "ReservedUpstreamGap76",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap77,
+     "ReservedUpstreamGap77",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap78,
+     "ReservedUpstreamGap78",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap79,
+     "ReservedUpstreamGap79",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap80,
+     "ReservedUpstreamGap80",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap81,
+     "ReservedUpstreamGap81",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap82,
+     "ReservedUpstreamGap82",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap83,
+     "ReservedUpstreamGap83",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap84,
+     "ReservedUpstreamGap84",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap85,
+     "ReservedUpstreamGap85",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap86,
+     "ReservedUpstreamGap86",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap87,
+     "ReservedUpstreamGap87",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap88,
+     "ReservedUpstreamGap88",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap89,
+     "ReservedUpstreamGap89",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap90,
+     "ReservedUpstreamGap90",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap91,
+     "ReservedUpstreamGap91",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+    {OC::ReservedUpstreamGap92,
+     "ReservedUpstreamGap92",
+     OCC::Reserved,
+     "reserved",
+     Attribute::None,
+     0,
+     {},
+     {}}, // Overloads: v
+
+    // Resources - gather
+    {OC::TextureGatherLevel,
+     "TextureGatherLevel",
+     OCC::TextureGatherLevel,
+     "textureGatherLevel",
+     Attribute::ReadOnly,
+     1,
+     {{0x63}},
+     {{0x0}}}, // Overloads: hfwi
+    {OC::TextureGatherCmpLevel,
+     "TextureGatherCmpLevel",
+     OCC::TextureGatherCmpLevel,
+     "textureGatherCmpLevel",
+     Attribute::ReadOnly,
+     1,
+     {{0x3}},
+     {{0x0}}}, // Overloads: hf
+    {OC::TextureGatherRawLevel,
+     "TextureGatherRawLevel",
+     OCC::TextureGatherRawLevel,
+     "textureGatherRawLevel",
+     Attribute::ReadOnly,
+     1,
+     {{0xe0}},
+     {{0x0}}}, // Overloads: wil
 };
 static_assert(_countof(ExperimentalOps_OpCodeProps) ==
                   (size_t)DXIL::ExperimentalOps::OpCode::NumOpCodes,
@@ -4281,8 +5051,9 @@ void OP::GetMinShaderModelAndMask(OpCode C, bool bWithTranslation,
         SFLAG(Library) | SFLAG(RayGeneration) | SFLAG(ClosestHit) | SFLAG(Miss);
     return;
   }
-  // Instructions: ExperimentalNop=2147483648
-  if (op == 2147483648) {
+  // Instructions: ExperimentalNop=2147483648, TextureGatherLevel=2147483776,
+  // TextureGatherCmpLevel=2147483777, TextureGatherRawLevel=2147483778
+  if (op == 2147483648 || (2147483776 <= op && op <= 2147483778)) {
     major = 6;
     minor = 11;
     return;
@@ -7131,6 +7902,422 @@ Function *OP::GetOpFunc(OpCode opCode, Type *pOverloadType) {
     A(pV);
     A(pI32);
     break;
+  case OpCode::ReservedUpstreamGap0:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap1:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap2:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap3:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap4:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap5:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap6:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap7:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap8:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap9:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap10:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap11:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap12:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap13:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap14:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap15:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap16:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap17:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap18:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap19:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap20:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap21:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap22:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap23:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap24:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap25:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap26:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap27:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap28:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap29:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap30:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap31:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap32:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap33:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap34:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap35:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap36:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap37:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap38:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap39:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap40:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap41:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap42:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap43:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap44:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap45:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap46:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap47:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap48:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap49:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap50:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap51:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap52:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap53:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap54:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap55:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap56:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap57:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap58:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap59:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap60:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap61:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap62:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap63:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap64:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap65:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap66:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap67:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap68:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap69:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap70:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap71:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap72:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap73:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap74:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap75:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap76:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap77:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap78:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap79:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap80:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap81:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap82:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap83:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap84:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap85:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap86:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap87:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap88:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap89:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap90:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap91:
+    A(pV);
+    A(pI32);
+    break;
+  case OpCode::ReservedUpstreamGap92:
+    A(pV);
+    A(pI32);
+    break;
+
+    // Resources - gather
+  case OpCode::TextureGatherLevel:
+    RRT(pETy);
+    A(pI32);
+    A(pRes);
+    A(pRes);
+    A(pF32);
+    A(pF32);
+    A(pF32);
+    A(pF32);
+    A(pI32);
+    A(pI32);
+    A(pI32);
+    A(pF32);
+    break;
+  case OpCode::TextureGatherCmpLevel:
+    RRT(pETy);
+    A(pI32);
+    A(pRes);
+    A(pRes);
+    A(pF32);
+    A(pF32);
+    A(pF32);
+    A(pF32);
+    A(pI32);
+    A(pI32);
+    A(pI32);
+    A(pF32);
+    A(pF32);
+    break;
+  case OpCode::TextureGatherRawLevel:
+    RRT(pETy);
+    A(pI32);
+    A(pRes);
+    A(pRes);
+    A(pF32);
+    A(pF32);
+    A(pF32);
+    A(pF32);
+    A(pI32);
+    A(pI32);
+    A(pF32);
+    break;
   // OPCODE-OLOAD-FUNCS:END
   default:
     DXASSERT(false, "otherwise unhandled case");
@@ -7473,6 +8660,99 @@ llvm::Type *OP::GetOverloadType(OpCode opCode, llvm::Function *F) {
   case OpCode::ReservedE31:
   case OpCode::ReservedE32:
   case OpCode::ReservedE33:
+  case OpCode::ReservedUpstreamGap0:
+  case OpCode::ReservedUpstreamGap1:
+  case OpCode::ReservedUpstreamGap2:
+  case OpCode::ReservedUpstreamGap3:
+  case OpCode::ReservedUpstreamGap4:
+  case OpCode::ReservedUpstreamGap5:
+  case OpCode::ReservedUpstreamGap6:
+  case OpCode::ReservedUpstreamGap7:
+  case OpCode::ReservedUpstreamGap8:
+  case OpCode::ReservedUpstreamGap9:
+  case OpCode::ReservedUpstreamGap10:
+  case OpCode::ReservedUpstreamGap11:
+  case OpCode::ReservedUpstreamGap12:
+  case OpCode::ReservedUpstreamGap13:
+  case OpCode::ReservedUpstreamGap14:
+  case OpCode::ReservedUpstreamGap15:
+  case OpCode::ReservedUpstreamGap16:
+  case OpCode::ReservedUpstreamGap17:
+  case OpCode::ReservedUpstreamGap18:
+  case OpCode::ReservedUpstreamGap19:
+  case OpCode::ReservedUpstreamGap20:
+  case OpCode::ReservedUpstreamGap21:
+  case OpCode::ReservedUpstreamGap22:
+  case OpCode::ReservedUpstreamGap23:
+  case OpCode::ReservedUpstreamGap24:
+  case OpCode::ReservedUpstreamGap25:
+  case OpCode::ReservedUpstreamGap26:
+  case OpCode::ReservedUpstreamGap27:
+  case OpCode::ReservedUpstreamGap28:
+  case OpCode::ReservedUpstreamGap29:
+  case OpCode::ReservedUpstreamGap30:
+  case OpCode::ReservedUpstreamGap31:
+  case OpCode::ReservedUpstreamGap32:
+  case OpCode::ReservedUpstreamGap33:
+  case OpCode::ReservedUpstreamGap34:
+  case OpCode::ReservedUpstreamGap35:
+  case OpCode::ReservedUpstreamGap36:
+  case OpCode::ReservedUpstreamGap37:
+  case OpCode::ReservedUpstreamGap38:
+  case OpCode::ReservedUpstreamGap39:
+  case OpCode::ReservedUpstreamGap40:
+  case OpCode::ReservedUpstreamGap41:
+  case OpCode::ReservedUpstreamGap42:
+  case OpCode::ReservedUpstreamGap43:
+  case OpCode::ReservedUpstreamGap44:
+  case OpCode::ReservedUpstreamGap45:
+  case OpCode::ReservedUpstreamGap46:
+  case OpCode::ReservedUpstreamGap47:
+  case OpCode::ReservedUpstreamGap48:
+  case OpCode::ReservedUpstreamGap49:
+  case OpCode::ReservedUpstreamGap50:
+  case OpCode::ReservedUpstreamGap51:
+  case OpCode::ReservedUpstreamGap52:
+  case OpCode::ReservedUpstreamGap53:
+  case OpCode::ReservedUpstreamGap54:
+  case OpCode::ReservedUpstreamGap55:
+  case OpCode::ReservedUpstreamGap56:
+  case OpCode::ReservedUpstreamGap57:
+  case OpCode::ReservedUpstreamGap58:
+  case OpCode::ReservedUpstreamGap59:
+  case OpCode::ReservedUpstreamGap60:
+  case OpCode::ReservedUpstreamGap61:
+  case OpCode::ReservedUpstreamGap62:
+  case OpCode::ReservedUpstreamGap63:
+  case OpCode::ReservedUpstreamGap64:
+  case OpCode::ReservedUpstreamGap65:
+  case OpCode::ReservedUpstreamGap66:
+  case OpCode::ReservedUpstreamGap67:
+  case OpCode::ReservedUpstreamGap68:
+  case OpCode::ReservedUpstreamGap69:
+  case OpCode::ReservedUpstreamGap70:
+  case OpCode::ReservedUpstreamGap71:
+  case OpCode::ReservedUpstreamGap72:
+  case OpCode::ReservedUpstreamGap73:
+  case OpCode::ReservedUpstreamGap74:
+  case OpCode::ReservedUpstreamGap75:
+  case OpCode::ReservedUpstreamGap76:
+  case OpCode::ReservedUpstreamGap77:
+  case OpCode::ReservedUpstreamGap78:
+  case OpCode::ReservedUpstreamGap79:
+  case OpCode::ReservedUpstreamGap80:
+  case OpCode::ReservedUpstreamGap81:
+  case OpCode::ReservedUpstreamGap82:
+  case OpCode::ReservedUpstreamGap83:
+  case OpCode::ReservedUpstreamGap84:
+  case OpCode::ReservedUpstreamGap85:
+  case OpCode::ReservedUpstreamGap86:
+  case OpCode::ReservedUpstreamGap87:
+  case OpCode::ReservedUpstreamGap88:
+  case OpCode::ReservedUpstreamGap89:
+  case OpCode::ReservedUpstreamGap90:
+  case OpCode::ReservedUpstreamGap91:
+  case OpCode::ReservedUpstreamGap92:
     return Type::getVoidTy(Ctx);
   case OpCode::QuadVote:
     return IntegerType::get(Ctx, 1);
@@ -7493,7 +8773,10 @@ llvm::Type *OP::GetOverloadType(OpCode opCode, llvm::Function *F) {
   case OpCode::SampleCmpLevel:
   case OpCode::SampleCmpGrad:
   case OpCode::SampleCmpBias:
-  case OpCode::RawBufferVectorLoad: {
+  case OpCode::RawBufferVectorLoad:
+  case OpCode::TextureGatherLevel:
+  case OpCode::TextureGatherCmpLevel:
+  case OpCode::TextureGatherRawLevel: {
     StructType *ST = cast<StructType>(Ty);
     return ST->getElementType(0);
   }

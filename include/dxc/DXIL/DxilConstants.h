@@ -547,45 +547,146 @@ static const OpCodeTableID TableID = OpCodeTableID::ExperimentalOps;
 // Enumeration for ExperimentalOps DXIL operations
 enum class OpCode : unsigned {
   //
-  ReservedE0 = 1,   // reserved
-  ReservedE1 = 2,   // reserved
-  ReservedE10 = 11, // reserved
-  ReservedE11 = 12, // reserved
-  ReservedE12 = 13, // reserved
-  ReservedE13 = 14, // reserved
-  ReservedE14 = 15, // reserved
-  ReservedE15 = 16, // reserved
-  ReservedE16 = 17, // reserved
-  ReservedE17 = 18, // reserved
-  ReservedE18 = 19, // reserved
-  ReservedE19 = 20, // reserved
-  ReservedE2 = 3,   // reserved
-  ReservedE20 = 21, // reserved
-  ReservedE21 = 22, // reserved
-  ReservedE22 = 23, // reserved
-  ReservedE23 = 24, // reserved
-  ReservedE24 = 25, // reserved
-  ReservedE25 = 26, // reserved
-  ReservedE26 = 27, // reserved
-  ReservedE27 = 28, // reserved
-  ReservedE28 = 29, // reserved
-  ReservedE29 = 30, // reserved
-  ReservedE3 = 4,   // reserved
-  ReservedE30 = 31, // reserved
-  ReservedE31 = 32, // reserved
-  ReservedE32 = 33, // reserved
-  ReservedE33 = 34, // reserved
-  ReservedE4 = 5,   // reserved
-  ReservedE5 = 6,   // reserved
-  ReservedE6 = 7,   // reserved
-  ReservedE7 = 8,   // reserved
-  ReservedE8 = 9,   // reserved
-  ReservedE9 = 10,  // reserved
+  ReservedE0 = 1,              // reserved
+  ReservedE1 = 2,              // reserved
+  ReservedE10 = 11,            // reserved
+  ReservedE11 = 12,            // reserved
+  ReservedE12 = 13,            // reserved
+  ReservedE13 = 14,            // reserved
+  ReservedE14 = 15,            // reserved
+  ReservedE15 = 16,            // reserved
+  ReservedE16 = 17,            // reserved
+  ReservedE17 = 18,            // reserved
+  ReservedE18 = 19,            // reserved
+  ReservedE19 = 20,            // reserved
+  ReservedE2 = 3,              // reserved
+  ReservedE20 = 21,            // reserved
+  ReservedE21 = 22,            // reserved
+  ReservedE22 = 23,            // reserved
+  ReservedE23 = 24,            // reserved
+  ReservedE24 = 25,            // reserved
+  ReservedE25 = 26,            // reserved
+  ReservedE26 = 27,            // reserved
+  ReservedE27 = 28,            // reserved
+  ReservedE28 = 29,            // reserved
+  ReservedE29 = 30,            // reserved
+  ReservedE3 = 4,              // reserved
+  ReservedE30 = 31,            // reserved
+  ReservedE31 = 32,            // reserved
+  ReservedE32 = 33,            // reserved
+  ReservedE33 = 34,            // reserved
+  ReservedE4 = 5,              // reserved
+  ReservedE5 = 6,              // reserved
+  ReservedE6 = 7,              // reserved
+  ReservedE7 = 8,              // reserved
+  ReservedE8 = 9,              // reserved
+  ReservedE9 = 10,             // reserved
+  ReservedUpstreamGap0 = 35,   // reserved
+  ReservedUpstreamGap1 = 36,   // reserved
+  ReservedUpstreamGap10 = 45,  // reserved
+  ReservedUpstreamGap11 = 46,  // reserved
+  ReservedUpstreamGap12 = 47,  // reserved
+  ReservedUpstreamGap13 = 48,  // reserved
+  ReservedUpstreamGap14 = 49,  // reserved
+  ReservedUpstreamGap15 = 50,  // reserved
+  ReservedUpstreamGap16 = 51,  // reserved
+  ReservedUpstreamGap17 = 52,  // reserved
+  ReservedUpstreamGap18 = 53,  // reserved
+  ReservedUpstreamGap19 = 54,  // reserved
+  ReservedUpstreamGap2 = 37,   // reserved
+  ReservedUpstreamGap20 = 55,  // reserved
+  ReservedUpstreamGap21 = 56,  // reserved
+  ReservedUpstreamGap22 = 57,  // reserved
+  ReservedUpstreamGap23 = 58,  // reserved
+  ReservedUpstreamGap24 = 59,  // reserved
+  ReservedUpstreamGap25 = 60,  // reserved
+  ReservedUpstreamGap26 = 61,  // reserved
+  ReservedUpstreamGap27 = 62,  // reserved
+  ReservedUpstreamGap28 = 63,  // reserved
+  ReservedUpstreamGap29 = 64,  // reserved
+  ReservedUpstreamGap3 = 38,   // reserved
+  ReservedUpstreamGap30 = 65,  // reserved
+  ReservedUpstreamGap31 = 66,  // reserved
+  ReservedUpstreamGap32 = 67,  // reserved
+  ReservedUpstreamGap33 = 68,  // reserved
+  ReservedUpstreamGap34 = 69,  // reserved
+  ReservedUpstreamGap35 = 70,  // reserved
+  ReservedUpstreamGap36 = 71,  // reserved
+  ReservedUpstreamGap37 = 72,  // reserved
+  ReservedUpstreamGap38 = 73,  // reserved
+  ReservedUpstreamGap39 = 74,  // reserved
+  ReservedUpstreamGap4 = 39,   // reserved
+  ReservedUpstreamGap40 = 75,  // reserved
+  ReservedUpstreamGap41 = 76,  // reserved
+  ReservedUpstreamGap42 = 77,  // reserved
+  ReservedUpstreamGap43 = 78,  // reserved
+  ReservedUpstreamGap44 = 79,  // reserved
+  ReservedUpstreamGap45 = 80,  // reserved
+  ReservedUpstreamGap46 = 81,  // reserved
+  ReservedUpstreamGap47 = 82,  // reserved
+  ReservedUpstreamGap48 = 83,  // reserved
+  ReservedUpstreamGap49 = 84,  // reserved
+  ReservedUpstreamGap5 = 40,   // reserved
+  ReservedUpstreamGap50 = 85,  // reserved
+  ReservedUpstreamGap51 = 86,  // reserved
+  ReservedUpstreamGap52 = 87,  // reserved
+  ReservedUpstreamGap53 = 88,  // reserved
+  ReservedUpstreamGap54 = 89,  // reserved
+  ReservedUpstreamGap55 = 90,  // reserved
+  ReservedUpstreamGap56 = 91,  // reserved
+  ReservedUpstreamGap57 = 92,  // reserved
+  ReservedUpstreamGap58 = 93,  // reserved
+  ReservedUpstreamGap59 = 94,  // reserved
+  ReservedUpstreamGap6 = 41,   // reserved
+  ReservedUpstreamGap60 = 95,  // reserved
+  ReservedUpstreamGap61 = 96,  // reserved
+  ReservedUpstreamGap62 = 97,  // reserved
+  ReservedUpstreamGap63 = 98,  // reserved
+  ReservedUpstreamGap64 = 99,  // reserved
+  ReservedUpstreamGap65 = 100, // reserved
+  ReservedUpstreamGap66 = 101, // reserved
+  ReservedUpstreamGap67 = 102, // reserved
+  ReservedUpstreamGap68 = 103, // reserved
+  ReservedUpstreamGap69 = 104, // reserved
+  ReservedUpstreamGap7 = 42,   // reserved
+  ReservedUpstreamGap70 = 105, // reserved
+  ReservedUpstreamGap71 = 106, // reserved
+  ReservedUpstreamGap72 = 107, // reserved
+  ReservedUpstreamGap73 = 108, // reserved
+  ReservedUpstreamGap74 = 109, // reserved
+  ReservedUpstreamGap75 = 110, // reserved
+  ReservedUpstreamGap76 = 111, // reserved
+  ReservedUpstreamGap77 = 112, // reserved
+  ReservedUpstreamGap78 = 113, // reserved
+  ReservedUpstreamGap79 = 114, // reserved
+  ReservedUpstreamGap8 = 43,   // reserved
+  ReservedUpstreamGap80 = 115, // reserved
+  ReservedUpstreamGap81 = 116, // reserved
+  ReservedUpstreamGap82 = 117, // reserved
+  ReservedUpstreamGap83 = 118, // reserved
+  ReservedUpstreamGap84 = 119, // reserved
+  ReservedUpstreamGap85 = 120, // reserved
+  ReservedUpstreamGap86 = 121, // reserved
+  ReservedUpstreamGap87 = 122, // reserved
+  ReservedUpstreamGap88 = 123, // reserved
+  ReservedUpstreamGap89 = 124, // reserved
+  ReservedUpstreamGap9 = 44,   // reserved
+  ReservedUpstreamGap90 = 125, // reserved
+  ReservedUpstreamGap91 = 126, // reserved
+  ReservedUpstreamGap92 = 127, // reserved
 
   // No-op
   ExperimentalNop = 0, // nop does nothing
 
-  NumOpCodes = 35, // exclusive last value of enumeration
+  // Resources - gather
+  TextureGatherCmpLevel = 129, // same as TextureGatherCmp, but gathers from the
+                               // mip level selected by an explicit LOD
+  TextureGatherLevel = 128, // same as TextureGather, but gathers from the mip
+                            // level selected by an explicit LOD
+  TextureGatherRawLevel = 130, // same as TextureGatherRaw, but gathers from the
+                               // mip level selected by an explicit LOD
+
+  NumOpCodes = 131, // exclusive last value of enumeration
 };
 } // namespace ExperimentalOps
 static const unsigned NumOpCodeTables = 2;
@@ -1333,6 +1434,206 @@ enum class OpCode : unsigned {
   EXP_OPCODE(ExperimentalOps, ReservedE32), // reserved
   // ReservedE33 = 0x80000022, 2147483682U, -2147483614
   EXP_OPCODE(ExperimentalOps, ReservedE33), // reserved
+  // ReservedUpstreamGap0 = 0x80000023, 2147483683U, -2147483613
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap0), // reserved
+  // ReservedUpstreamGap1 = 0x80000024, 2147483684U, -2147483612
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap1), // reserved
+  // ReservedUpstreamGap2 = 0x80000025, 2147483685U, -2147483611
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap2), // reserved
+  // ReservedUpstreamGap3 = 0x80000026, 2147483686U, -2147483610
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap3), // reserved
+  // ReservedUpstreamGap4 = 0x80000027, 2147483687U, -2147483609
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap4), // reserved
+  // ReservedUpstreamGap5 = 0x80000028, 2147483688U, -2147483608
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap5), // reserved
+  // ReservedUpstreamGap6 = 0x80000029, 2147483689U, -2147483607
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap6), // reserved
+  // ReservedUpstreamGap7 = 0x8000002A, 2147483690U, -2147483606
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap7), // reserved
+  // ReservedUpstreamGap8 = 0x8000002B, 2147483691U, -2147483605
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap8), // reserved
+  // ReservedUpstreamGap9 = 0x8000002C, 2147483692U, -2147483604
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap9), // reserved
+  // ReservedUpstreamGap10 = 0x8000002D, 2147483693U, -2147483603
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap10), // reserved
+  // ReservedUpstreamGap11 = 0x8000002E, 2147483694U, -2147483602
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap11), // reserved
+  // ReservedUpstreamGap12 = 0x8000002F, 2147483695U, -2147483601
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap12), // reserved
+  // ReservedUpstreamGap13 = 0x80000030, 2147483696U, -2147483600
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap13), // reserved
+  // ReservedUpstreamGap14 = 0x80000031, 2147483697U, -2147483599
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap14), // reserved
+  // ReservedUpstreamGap15 = 0x80000032, 2147483698U, -2147483598
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap15), // reserved
+  // ReservedUpstreamGap16 = 0x80000033, 2147483699U, -2147483597
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap16), // reserved
+  // ReservedUpstreamGap17 = 0x80000034, 2147483700U, -2147483596
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap17), // reserved
+  // ReservedUpstreamGap18 = 0x80000035, 2147483701U, -2147483595
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap18), // reserved
+  // ReservedUpstreamGap19 = 0x80000036, 2147483702U, -2147483594
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap19), // reserved
+  // ReservedUpstreamGap20 = 0x80000037, 2147483703U, -2147483593
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap20), // reserved
+  // ReservedUpstreamGap21 = 0x80000038, 2147483704U, -2147483592
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap21), // reserved
+  // ReservedUpstreamGap22 = 0x80000039, 2147483705U, -2147483591
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap22), // reserved
+  // ReservedUpstreamGap23 = 0x8000003A, 2147483706U, -2147483590
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap23), // reserved
+  // ReservedUpstreamGap24 = 0x8000003B, 2147483707U, -2147483589
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap24), // reserved
+  // ReservedUpstreamGap25 = 0x8000003C, 2147483708U, -2147483588
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap25), // reserved
+  // ReservedUpstreamGap26 = 0x8000003D, 2147483709U, -2147483587
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap26), // reserved
+  // ReservedUpstreamGap27 = 0x8000003E, 2147483710U, -2147483586
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap27), // reserved
+  // ReservedUpstreamGap28 = 0x8000003F, 2147483711U, -2147483585
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap28), // reserved
+  // ReservedUpstreamGap29 = 0x80000040, 2147483712U, -2147483584
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap29), // reserved
+  // ReservedUpstreamGap30 = 0x80000041, 2147483713U, -2147483583
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap30), // reserved
+  // ReservedUpstreamGap31 = 0x80000042, 2147483714U, -2147483582
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap31), // reserved
+  // ReservedUpstreamGap32 = 0x80000043, 2147483715U, -2147483581
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap32), // reserved
+  // ReservedUpstreamGap33 = 0x80000044, 2147483716U, -2147483580
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap33), // reserved
+  // ReservedUpstreamGap34 = 0x80000045, 2147483717U, -2147483579
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap34), // reserved
+  // ReservedUpstreamGap35 = 0x80000046, 2147483718U, -2147483578
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap35), // reserved
+  // ReservedUpstreamGap36 = 0x80000047, 2147483719U, -2147483577
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap36), // reserved
+  // ReservedUpstreamGap37 = 0x80000048, 2147483720U, -2147483576
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap37), // reserved
+  // ReservedUpstreamGap38 = 0x80000049, 2147483721U, -2147483575
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap38), // reserved
+  // ReservedUpstreamGap39 = 0x8000004A, 2147483722U, -2147483574
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap39), // reserved
+  // ReservedUpstreamGap40 = 0x8000004B, 2147483723U, -2147483573
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap40), // reserved
+  // ReservedUpstreamGap41 = 0x8000004C, 2147483724U, -2147483572
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap41), // reserved
+  // ReservedUpstreamGap42 = 0x8000004D, 2147483725U, -2147483571
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap42), // reserved
+  // ReservedUpstreamGap43 = 0x8000004E, 2147483726U, -2147483570
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap43), // reserved
+  // ReservedUpstreamGap44 = 0x8000004F, 2147483727U, -2147483569
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap44), // reserved
+  // ReservedUpstreamGap45 = 0x80000050, 2147483728U, -2147483568
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap45), // reserved
+  // ReservedUpstreamGap46 = 0x80000051, 2147483729U, -2147483567
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap46), // reserved
+  // ReservedUpstreamGap47 = 0x80000052, 2147483730U, -2147483566
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap47), // reserved
+  // ReservedUpstreamGap48 = 0x80000053, 2147483731U, -2147483565
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap48), // reserved
+  // ReservedUpstreamGap49 = 0x80000054, 2147483732U, -2147483564
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap49), // reserved
+  // ReservedUpstreamGap50 = 0x80000055, 2147483733U, -2147483563
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap50), // reserved
+  // ReservedUpstreamGap51 = 0x80000056, 2147483734U, -2147483562
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap51), // reserved
+  // ReservedUpstreamGap52 = 0x80000057, 2147483735U, -2147483561
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap52), // reserved
+  // ReservedUpstreamGap53 = 0x80000058, 2147483736U, -2147483560
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap53), // reserved
+  // ReservedUpstreamGap54 = 0x80000059, 2147483737U, -2147483559
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap54), // reserved
+  // ReservedUpstreamGap55 = 0x8000005A, 2147483738U, -2147483558
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap55), // reserved
+  // ReservedUpstreamGap56 = 0x8000005B, 2147483739U, -2147483557
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap56), // reserved
+  // ReservedUpstreamGap57 = 0x8000005C, 2147483740U, -2147483556
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap57), // reserved
+  // ReservedUpstreamGap58 = 0x8000005D, 2147483741U, -2147483555
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap58), // reserved
+  // ReservedUpstreamGap59 = 0x8000005E, 2147483742U, -2147483554
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap59), // reserved
+  // ReservedUpstreamGap60 = 0x8000005F, 2147483743U, -2147483553
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap60), // reserved
+  // ReservedUpstreamGap61 = 0x80000060, 2147483744U, -2147483552
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap61), // reserved
+  // ReservedUpstreamGap62 = 0x80000061, 2147483745U, -2147483551
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap62), // reserved
+  // ReservedUpstreamGap63 = 0x80000062, 2147483746U, -2147483550
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap63), // reserved
+  // ReservedUpstreamGap64 = 0x80000063, 2147483747U, -2147483549
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap64), // reserved
+  // ReservedUpstreamGap65 = 0x80000064, 2147483748U, -2147483548
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap65), // reserved
+  // ReservedUpstreamGap66 = 0x80000065, 2147483749U, -2147483547
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap66), // reserved
+  // ReservedUpstreamGap67 = 0x80000066, 2147483750U, -2147483546
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap67), // reserved
+  // ReservedUpstreamGap68 = 0x80000067, 2147483751U, -2147483545
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap68), // reserved
+  // ReservedUpstreamGap69 = 0x80000068, 2147483752U, -2147483544
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap69), // reserved
+  // ReservedUpstreamGap70 = 0x80000069, 2147483753U, -2147483543
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap70), // reserved
+  // ReservedUpstreamGap71 = 0x8000006A, 2147483754U, -2147483542
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap71), // reserved
+  // ReservedUpstreamGap72 = 0x8000006B, 2147483755U, -2147483541
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap72), // reserved
+  // ReservedUpstreamGap73 = 0x8000006C, 2147483756U, -2147483540
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap73), // reserved
+  // ReservedUpstreamGap74 = 0x8000006D, 2147483757U, -2147483539
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap74), // reserved
+  // ReservedUpstreamGap75 = 0x8000006E, 2147483758U, -2147483538
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap75), // reserved
+  // ReservedUpstreamGap76 = 0x8000006F, 2147483759U, -2147483537
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap76), // reserved
+  // ReservedUpstreamGap77 = 0x80000070, 2147483760U, -2147483536
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap77), // reserved
+  // ReservedUpstreamGap78 = 0x80000071, 2147483761U, -2147483535
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap78), // reserved
+  // ReservedUpstreamGap79 = 0x80000072, 2147483762U, -2147483534
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap79), // reserved
+  // ReservedUpstreamGap80 = 0x80000073, 2147483763U, -2147483533
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap80), // reserved
+  // ReservedUpstreamGap81 = 0x80000074, 2147483764U, -2147483532
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap81), // reserved
+  // ReservedUpstreamGap82 = 0x80000075, 2147483765U, -2147483531
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap82), // reserved
+  // ReservedUpstreamGap83 = 0x80000076, 2147483766U, -2147483530
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap83), // reserved
+  // ReservedUpstreamGap84 = 0x80000077, 2147483767U, -2147483529
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap84), // reserved
+  // ReservedUpstreamGap85 = 0x80000078, 2147483768U, -2147483528
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap85), // reserved
+  // ReservedUpstreamGap86 = 0x80000079, 2147483769U, -2147483527
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap86), // reserved
+  // ReservedUpstreamGap87 = 0x8000007A, 2147483770U, -2147483526
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap87), // reserved
+  // ReservedUpstreamGap88 = 0x8000007B, 2147483771U, -2147483525
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap88), // reserved
+  // ReservedUpstreamGap89 = 0x8000007C, 2147483772U, -2147483524
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap89), // reserved
+  // ReservedUpstreamGap90 = 0x8000007D, 2147483773U, -2147483523
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap90), // reserved
+  // ReservedUpstreamGap91 = 0x8000007E, 2147483774U, -2147483522
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap91), // reserved
+  // ReservedUpstreamGap92 = 0x8000007F, 2147483775U, -2147483521
+  EXP_OPCODE(ExperimentalOps, ReservedUpstreamGap92), // reserved
+  // TextureGatherLevel = 0x80000080, 2147483776U, -2147483520
+  EXP_OPCODE(ExperimentalOps,
+             TextureGatherLevel), // same as TextureGather, but gathers from the
+                                  // mip level selected by an explicit LOD
+  // TextureGatherCmpLevel = 0x80000081, 2147483777U, -2147483519
+  EXP_OPCODE(
+      ExperimentalOps,
+      TextureGatherCmpLevel), // same as TextureGatherCmp, but gathers from the
+                              // mip level selected by an explicit LOD
+  // TextureGatherRawLevel = 0x80000082, 2147483778U, -2147483518
+  EXP_OPCODE(
+      ExperimentalOps,
+      TextureGatherRawLevel), // same as TextureGatherRaw, but gathers from the
+                              // mip level selected by an explicit LOD
 };
 // OPCODE-ENUM:END
 #undef EXP_OPCODE
@@ -1589,7 +1890,10 @@ enum class OpCodeClass : unsigned {
   // Resources - gather
   TextureGather,
   TextureGatherCmp,
+  TextureGatherCmpLevel,
+  TextureGatherLevel,
   TextureGatherRaw,
+  TextureGatherRawLevel,
 
   // Resources - sample
   RenderTargetGetSampleCount,
@@ -1699,7 +2003,7 @@ enum class OpCodeClass : unsigned {
   NodeOutputIsValid,
   OutputComplete,
 
-  NumOpClasses = 223, // exclusive last value of enumeration
+  NumOpClasses = 226, // exclusive last value of enumeration
 };
 // OPCODECLASS-ENUM:END
 
@@ -2326,6 +2630,12 @@ const uint64_t ShaderFeatureInfo_Reserved = 0x8000000;
 
 // SM 6.10+
 const uint64_t ShaderFeatureInfo_LinearAlgebra = 0x200000000;
+
+// PROPOSAL-FORK: fork features take required-feature bits top-down from bit 39
+// so they never collide with upstream's bottom-up allocation. They're outside
+// ShaderFeatureInfoCount on purpose; see fork/GATING.md.
+// Gather with an explicit LOD (GatherLevel), preview SM only.
+const uint64_t ShaderFeatureInfo_GatherLevel = 0x8000000000;
 
 // Maximum count without rolling over into another 64-bit field is 40,
 // so the last flag we can use for a feature requirement is: 0x8000000000

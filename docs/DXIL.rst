@@ -3115,45 +3115,141 @@ Given width, offset:
 
 Opcode Table ExperimentalOps, id=32768: Experimental DXIL operations
 
-========== =============== ================
-ID         Name            Description
-========== =============== ================
-2147483648 ExperimentalNop nop does nothing
-2147483649 ReservedE0      reserved
-2147483650 ReservedE1      reserved
-2147483651 ReservedE2      reserved
-2147483652 ReservedE3      reserved
-2147483653 ReservedE4      reserved
-2147483654 ReservedE5      reserved
-2147483655 ReservedE6      reserved
-2147483656 ReservedE7      reserved
-2147483657 ReservedE8      reserved
-2147483658 ReservedE9      reserved
-2147483659 ReservedE10     reserved
-2147483660 ReservedE11     reserved
-2147483661 ReservedE12     reserved
-2147483662 ReservedE13     reserved
-2147483663 ReservedE14     reserved
-2147483664 ReservedE15     reserved
-2147483665 ReservedE16     reserved
-2147483666 ReservedE17     reserved
-2147483667 ReservedE18     reserved
-2147483668 ReservedE19     reserved
-2147483669 ReservedE20     reserved
-2147483670 ReservedE21     reserved
-2147483671 ReservedE22     reserved
-2147483672 ReservedE23     reserved
-2147483673 ReservedE24     reserved
-2147483674 ReservedE25     reserved
-2147483675 ReservedE26     reserved
-2147483676 ReservedE27     reserved
-2147483677 ReservedE28     reserved
-2147483678 ReservedE29     reserved
-2147483679 ReservedE30     reserved
-2147483680 ReservedE31     reserved
-2147483681 ReservedE32     reserved
-2147483682 ReservedE33     reserved
-========== =============== ================
+========== ===================== ====================================================================================
+ID         Name                  Description
+========== ===================== ====================================================================================
+2147483648 ExperimentalNop       nop does nothing
+2147483649 ReservedE0            reserved
+2147483650 ReservedE1            reserved
+2147483651 ReservedE2            reserved
+2147483652 ReservedE3            reserved
+2147483653 ReservedE4            reserved
+2147483654 ReservedE5            reserved
+2147483655 ReservedE6            reserved
+2147483656 ReservedE7            reserved
+2147483657 ReservedE8            reserved
+2147483658 ReservedE9            reserved
+2147483659 ReservedE10           reserved
+2147483660 ReservedE11           reserved
+2147483661 ReservedE12           reserved
+2147483662 ReservedE13           reserved
+2147483663 ReservedE14           reserved
+2147483664 ReservedE15           reserved
+2147483665 ReservedE16           reserved
+2147483666 ReservedE17           reserved
+2147483667 ReservedE18           reserved
+2147483668 ReservedE19           reserved
+2147483669 ReservedE20           reserved
+2147483670 ReservedE21           reserved
+2147483671 ReservedE22           reserved
+2147483672 ReservedE23           reserved
+2147483673 ReservedE24           reserved
+2147483674 ReservedE25           reserved
+2147483675 ReservedE26           reserved
+2147483676 ReservedE27           reserved
+2147483677 ReservedE28           reserved
+2147483678 ReservedE29           reserved
+2147483679 ReservedE30           reserved
+2147483680 ReservedE31           reserved
+2147483681 ReservedE32           reserved
+2147483682 ReservedE33           reserved
+2147483683 ReservedUpstreamGap0  reserved
+2147483684 ReservedUpstreamGap1  reserved
+2147483685 ReservedUpstreamGap2  reserved
+2147483686 ReservedUpstreamGap3  reserved
+2147483687 ReservedUpstreamGap4  reserved
+2147483688 ReservedUpstreamGap5  reserved
+2147483689 ReservedUpstreamGap6  reserved
+2147483690 ReservedUpstreamGap7  reserved
+2147483691 ReservedUpstreamGap8  reserved
+2147483692 ReservedUpstreamGap9  reserved
+2147483693 ReservedUpstreamGap10 reserved
+2147483694 ReservedUpstreamGap11 reserved
+2147483695 ReservedUpstreamGap12 reserved
+2147483696 ReservedUpstreamGap13 reserved
+2147483697 ReservedUpstreamGap14 reserved
+2147483698 ReservedUpstreamGap15 reserved
+2147483699 ReservedUpstreamGap16 reserved
+2147483700 ReservedUpstreamGap17 reserved
+2147483701 ReservedUpstreamGap18 reserved
+2147483702 ReservedUpstreamGap19 reserved
+2147483703 ReservedUpstreamGap20 reserved
+2147483704 ReservedUpstreamGap21 reserved
+2147483705 ReservedUpstreamGap22 reserved
+2147483706 ReservedUpstreamGap23 reserved
+2147483707 ReservedUpstreamGap24 reserved
+2147483708 ReservedUpstreamGap25 reserved
+2147483709 ReservedUpstreamGap26 reserved
+2147483710 ReservedUpstreamGap27 reserved
+2147483711 ReservedUpstreamGap28 reserved
+2147483712 ReservedUpstreamGap29 reserved
+2147483713 ReservedUpstreamGap30 reserved
+2147483714 ReservedUpstreamGap31 reserved
+2147483715 ReservedUpstreamGap32 reserved
+2147483716 ReservedUpstreamGap33 reserved
+2147483717 ReservedUpstreamGap34 reserved
+2147483718 ReservedUpstreamGap35 reserved
+2147483719 ReservedUpstreamGap36 reserved
+2147483720 ReservedUpstreamGap37 reserved
+2147483721 ReservedUpstreamGap38 reserved
+2147483722 ReservedUpstreamGap39 reserved
+2147483723 ReservedUpstreamGap40 reserved
+2147483724 ReservedUpstreamGap41 reserved
+2147483725 ReservedUpstreamGap42 reserved
+2147483726 ReservedUpstreamGap43 reserved
+2147483727 ReservedUpstreamGap44 reserved
+2147483728 ReservedUpstreamGap45 reserved
+2147483729 ReservedUpstreamGap46 reserved
+2147483730 ReservedUpstreamGap47 reserved
+2147483731 ReservedUpstreamGap48 reserved
+2147483732 ReservedUpstreamGap49 reserved
+2147483733 ReservedUpstreamGap50 reserved
+2147483734 ReservedUpstreamGap51 reserved
+2147483735 ReservedUpstreamGap52 reserved
+2147483736 ReservedUpstreamGap53 reserved
+2147483737 ReservedUpstreamGap54 reserved
+2147483738 ReservedUpstreamGap55 reserved
+2147483739 ReservedUpstreamGap56 reserved
+2147483740 ReservedUpstreamGap57 reserved
+2147483741 ReservedUpstreamGap58 reserved
+2147483742 ReservedUpstreamGap59 reserved
+2147483743 ReservedUpstreamGap60 reserved
+2147483744 ReservedUpstreamGap61 reserved
+2147483745 ReservedUpstreamGap62 reserved
+2147483746 ReservedUpstreamGap63 reserved
+2147483747 ReservedUpstreamGap64 reserved
+2147483748 ReservedUpstreamGap65 reserved
+2147483749 ReservedUpstreamGap66 reserved
+2147483750 ReservedUpstreamGap67 reserved
+2147483751 ReservedUpstreamGap68 reserved
+2147483752 ReservedUpstreamGap69 reserved
+2147483753 ReservedUpstreamGap70 reserved
+2147483754 ReservedUpstreamGap71 reserved
+2147483755 ReservedUpstreamGap72 reserved
+2147483756 ReservedUpstreamGap73 reserved
+2147483757 ReservedUpstreamGap74 reserved
+2147483758 ReservedUpstreamGap75 reserved
+2147483759 ReservedUpstreamGap76 reserved
+2147483760 ReservedUpstreamGap77 reserved
+2147483761 ReservedUpstreamGap78 reserved
+2147483762 ReservedUpstreamGap79 reserved
+2147483763 ReservedUpstreamGap80 reserved
+2147483764 ReservedUpstreamGap81 reserved
+2147483765 ReservedUpstreamGap82 reserved
+2147483766 ReservedUpstreamGap83 reserved
+2147483767 ReservedUpstreamGap84 reserved
+2147483768 ReservedUpstreamGap85 reserved
+2147483769 ReservedUpstreamGap86 reserved
+2147483770 ReservedUpstreamGap87 reserved
+2147483771 ReservedUpstreamGap88 reserved
+2147483772 ReservedUpstreamGap89 reserved
+2147483773 ReservedUpstreamGap90 reserved
+2147483774 ReservedUpstreamGap91 reserved
+2147483775 ReservedUpstreamGap92 reserved
+2147483776 TextureGatherLevel    same as TextureGather, but gathers from the mip level selected by an explicit LOD
+2147483777 TextureGatherCmpLevel same as TextureGatherCmp, but gathers from the mip level selected by an explicit LOD
+2147483778 TextureGatherRawLevel same as TextureGatherRaw, but gathers from the mip level selected by an explicit LOD
+========== ===================== ====================================================================================
 
 
 .. OPCODES-RST:END
@@ -3238,6 +3334,8 @@ INSTR.EVALINTERPOLATIONMODE                           Interpolation mode on %0 u
 INSTR.EXPDXILOPCODEREQUIRESEXPSM                      Use of experimental DXILOpCode requires an experimental shader model.
 INSTR.EXTRACTVALUE                                    ExtractValue should only be used on dxil struct types and cmpxchg.
 INSTR.FAILTORESLOVETGSMPOINTER                        TGSM pointers must originate from an unambiguous TGSM global variable.
+INSTR.GATHERLEVELCHANNEL                              gather with an explicit LOD requires an immediate channel in the range 0 to 3.
+INSTR.GATHERLEVELOFFSET                               gather with an explicit LOD requires offsets that are undef or 0.
 INSTR.HANDLENOTFROMCREATEHANDLE                       Resource handle should returned by createHandle.
 INSTR.ILLEGALDXILOPCODE                               DXILOpCode must be valid or a supported experimental opcode.
 INSTR.ILLEGALDXILOPFUNCTION                           '%0' is not a DXILOpFuncition for DXILOpcode '%1'.
@@ -3310,6 +3408,7 @@ INSTR.RESOURCECOORDINATETOOMANY                       out of bound coord must be
 INSTR.RESOURCEKINDFORBUFFERLOADSTORE                  buffer load/store only works on Raw/Typed/StructuredBuffer.
 INSTR.RESOURCEKINDFORCALCLOD                          lod requires resource declared as texture1D/2D/3D/Cube/CubeArray/1DArray/2DArray.
 INSTR.RESOURCEKINDFORGATHER                           gather requires resource declared as texture/2D/Cube/2DArray/CubeArray.
+INSTR.RESOURCEKINDFORGATHERRAWLEVEL                   raw gather with an explicit LOD requires resource declared as texture 2D/2DArray.
 INSTR.RESOURCEKINDFORGETDIM                           Invalid resource kind on GetDimensions.
 INSTR.RESOURCEKINDFORSAMPLE                           sample/_l/_d requires resource declared as texture1D/2D/3D/Cube/1DArray/2DArray/CubeArray.
 INSTR.RESOURCEKINDFORSAMPLEC                          samplec requires resource declared as texture1D/2D/Cube/1DArray/2DArray/CubeArray.

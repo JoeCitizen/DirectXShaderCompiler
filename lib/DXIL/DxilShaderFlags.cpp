@@ -47,7 +47,8 @@ ShaderFlags::ShaderFlags()
       m_bAdvancedTextureOps(false), m_bWriteableMSAATextures(false),
       m_bReserved(false), m_bSampleCmpGradientOrBias(false),
       m_bExtendedCommandInfo(false), m_bUsesDerivatives(false),
-      m_bRequiresGroup(false), m_bLinearAlgebra(false), m_align1(0) {
+      m_bRequiresGroup(false), m_bLinearAlgebra(false), m_align1(0),
+      m_bGatherLevel(false) {
   // Silence unused field warnings
   (void)m_align1;
 }
@@ -133,6 +134,7 @@ uint64_t ShaderFlags::GetFeatureInfo() const {
                ? hlsl::DXIL::ShaderFeatureInfo_ExtendedCommandInfo
                : 0;
   Flags |= m_bLinearAlgebra ? hlsl::DXIL::ShaderFeatureInfo_LinearAlgebra : 0;
+  Flags |= m_bGatherLevel ? hlsl::DXIL::ShaderFeatureInfo_GatherLevel : 0;
 
   // Per-function flags
   Flags |= m_bUsesDerivatives ? hlsl::DXIL::OptFeatureInfo_UsesDerivatives : 0;
@@ -200,6 +202,7 @@ uint64_t ShaderFlags::GetShaderFlagsRawForCollection() {
   Flags.SetSampleCmpGradientOrBias(true);
   Flags.SetExtendedCommandInfo(true);
   Flags.SetLinearAlgebra(true);
+  Flags.SetGatherLevel(true);
   Flags.SetUsesDerivatives(true);
   Flags.SetRequiresGroup(true);
   return Flags.GetShaderFlagsRaw();
@@ -448,6 +451,7 @@ ShaderFlags ShaderFlags::CollectShaderFlags(const Function *F,
 
   bool hasExtendedCommandInfo = false;
   bool hasLinearAlgebra = false;
+  bool hasGatherLevel = false;
 
   // UsesDerivatives is used to indicate any derivative use per-function, before
   // flags are combined from called functions. Later, the flags are adjusted for
@@ -725,6 +729,14 @@ ShaderFlags ShaderFlags::CollectShaderFlags(const Function *F,
         case DXIL::OpCode::TextureGatherRaw:
           hasAdvancedTextureOps = true;
           break;
+        case DXIL::OpCode::TextureGatherRawLevel:
+          hasAdvancedTextureOps = true;
+          hasGatherLevel = true;
+          break;
+        case DXIL::OpCode::TextureGatherLevel:
+        case DXIL::OpCode::TextureGatherCmpLevel:
+          hasGatherLevel = true;
+          break;
         case DXIL::OpCode::StartVertexLocation:
         case DXIL::OpCode::StartInstanceLocation:
           hasExtendedCommandInfo = true;
@@ -867,6 +879,7 @@ ShaderFlags ShaderFlags::CollectShaderFlags(const Function *F,
   flag.SetSampleCmpGradientOrBias(hasSampleCmpGradientOrBias);
   flag.SetExtendedCommandInfo(hasExtendedCommandInfo);
   flag.SetLinearAlgebra(hasLinearAlgebra);
+  flag.SetGatherLevel(hasGatherLevel);
   flag.SetUsesDerivatives(hasDerivatives);
   flag.SetRequiresGroup(requiresGroup);
 

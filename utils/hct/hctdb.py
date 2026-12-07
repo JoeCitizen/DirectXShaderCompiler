@@ -1172,6 +1172,11 @@ class db_dxil(object):
             i.category = "No-op"
             i.shader_model = experimental_sm
 
+        # PROPOSAL-FORK: GatherLevel.
+        for i in insts("TextureGatherLevel,TextureGatherCmpLevel,TextureGatherRawLevel"):
+            i.category = "Resources - gather"
+            i.shader_model = experimental_sm
+
     def populate_llvm_instructions(self):
         # Add instructions that map to LLVM instructions.
         # This is basically include\llvm\IR\Instruction.def
@@ -6636,6 +6641,75 @@ class db_dxil(object):
         # Reserved in 6.10. Free for reuse in 6.12
         op_table.reserve_dxil_op_range("ReservedE", 34)
 
+        # PROPOSAL-FORK: indices 35..0x7F are left for upstream's next preview
+        # ops, so the fork's ops keep stable opcodes (0x80000080+) across
+        # merge-forwards. When upstream appends ops above this line, shrink
+        # the gap by the same count. See fork/GATING.md on user/jackell/proposals.
+        fork_block_start = 0x80
+        op_table.reserve_dxil_op_range("ReservedUpstreamGap", fork_block_start - 35)
+        assert len(op_table) == fork_block_start, (
+            "PROPOSAL-FORK: fork ExperimentalOps block must start at index 0x%x, not 0x%x"
+            % (fork_block_start, len(op_table))
+        )
+
+        # GatherLevel: gathers with an explicit LOD (PROPOSAL-FORK opcodes
+        # 0x80000080-0x80000082; downstream consumers decode these, so don't move them).
+        def gather_level_params():
+            return [
+                db_dxil_param(2, "res", "srv", "handle of SRV to gather from"),
+                db_dxil_param(3, "res", "sampler", "handle of sampler to use"),
+                db_dxil_param(4, "f", "coord0", "coordinate"),
+                db_dxil_param(5, "f", "coord1", "coordinate"),
+                db_dxil_param(6, "f", "coord2", "coordinate, undef for Texture2D"),
+                db_dxil_param(
+                    7, "f", "coord3", "coordinate, defined only for TextureCubeArray"
+                ),
+                db_dxil_param(8, "i32", "offset0", "reserved, must be undef or 0"),
+                db_dxil_param(9, "i32", "offset1", "reserved, must be undef or 0"),
+            ]
+
+        lod_doc = "level of detail; selects the mip level SampleLevel would select"
+        add_dxil_op(
+            "TextureGatherLevel",
+            "TextureGatherLevel",
+            "same as TextureGather, but gathers from the mip level selected by an explicit LOD",
+            "hfwi",
+            "ro",
+            [db_dxil_param(0, "$r", "", "gathered texels")]
+            + gather_level_params()
+            + [
+                db_dxil_param(10, "i32", "channel", "channel to sample"),
+                db_dxil_param(11, "f", "LOD", lod_doc),
+            ],
+            counters=("tex_norm",),
+        )
+        add_dxil_op(
+            "TextureGatherCmpLevel",
+            "TextureGatherCmpLevel",
+            "same as TextureGatherCmp, but gathers from the mip level selected by an explicit LOD",
+            "hf",
+            "ro",
+            [db_dxil_param(0, "$r", "", "gathered texels")]
+            + gather_level_params()
+            + [
+                db_dxil_param(10, "i32", "channel", "channel to sample"),
+                db_dxil_param(11, "f", "compareValue", "value to compare with"),
+                db_dxil_param(12, "f", "LOD", lod_doc),
+            ],
+            counters=("tex_cmp",),
+        )
+        add_dxil_op(
+            "TextureGatherRawLevel",
+            "TextureGatherRawLevel",
+            "same as TextureGatherRaw, but gathers from the mip level selected by an explicit LOD",
+            "wil",
+            "ro",
+            [db_dxil_param(0, "$r", "", "four raw texture elements gathered")]
+            + gather_level_params()
+            + [db_dxil_param(10, "f", "LOD", lod_doc)],
+            counters=("tex_norm",),
+        )
+
 
     def finalize_dxil_operations(self):
         "Finalize DXIL operations by setting properties and verifying consistency."
@@ -8473,6 +8547,19 @@ class db_dxil(object):
         self.add_valrule(
             "Instr.ResourceKindForGather",
             "gather requires resource declared as texture/2D/Cube/2DArray/CubeArray.",
+        )
+        # PROPOSAL-FORK: GatherLevel.
+        self.add_valrule(
+            "Instr.GatherLevelOffset",
+            "gather with an explicit LOD requires offsets that are undef or 0.",
+        )
+        self.add_valrule(
+            "Instr.GatherLevelChannel",
+            "gather with an explicit LOD requires an immediate channel in the range 0 to 3.",
+        )
+        self.add_valrule(
+            "Instr.ResourceKindForGatherRawLevel",
+            "raw gather with an explicit LOD requires resource declared as texture 2D/2DArray.",
         )
         self.add_valrule(
             "Instr.WriteMaskMatchValueForUAVStore",

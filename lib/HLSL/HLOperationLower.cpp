@@ -3704,6 +3704,7 @@ struct GatherHelper {
   Value *coord[kMaxCoordDimensions];
   unsigned channel;
   Value *special; // For CompareValue, Bias, LOD.
+  Value *lod = nullptr; // For the explicit-LOD (Level) gathers.
   // Optional.
   static const unsigned kMaxOffsetDimensions = 2;
   Value *offset[kMaxOffsetDimensions];
@@ -3873,6 +3874,24 @@ GatherHelper::GatherHelper(CallInst *CI, OP::OpCode op,
     statusIdx = HLOperandIndex::kGatherStatusArgIndex;
     SetStatus(CI, statusIdx);
   } break;
+  // Explicit-LOD gathers have no offset overloads: offsets are 0, or undef
+  // where the resource has none. The LOD is always passed through as an
+  // operand, including a literal 0.0, which is not the same as a plain gather.
+  case OP::OpCode::TextureGatherLevel:
+  case OP::OpCode::TextureGatherRawLevel: {
+    DXASSERT(op != OP::OpCode::TextureGatherRawLevel ||
+                 (ch == GatherChannel::GatherAll && !cube),
+             "Raw gather must use all channels and can't use cube textures");
+    TranslateOffset(CI, HLOperandIndex::kInvalidIdx, offsetSize);
+    lod = ReadHLOperand(CI, HLOperandIndex::kGatherLevelLODArgIndex);
+    SetStatus(CI, HLOperandIndex::kGatherLevelStatusArgIndex);
+  } break;
+  case OP::OpCode::TextureGatherCmpLevel: {
+    TranslateOffset(CI, HLOperandIndex::kInvalidIdx, offsetSize);
+    special = ReadHLOperand(CI, HLOperandIndex::kGatherCmpLevelCmpValArgIndex);
+    lod = ReadHLOperand(CI, HLOperandIndex::kGatherCmpLevelLODArgIndex);
+    SetStatus(CI, HLOperandIndex::kGatherCmpLevelStatusArgIndex);
+  } break;
   default:
     DXASSERT(0, "invalid opcode for Gather");
     break;
@@ -3936,22 +3955,33 @@ Value *TranslateGather(CallInst *CI, IntrinsicOp IOP, OP::OpCode opcode,
   case IntrinsicOp::MOP_Gather:
   case IntrinsicOp::MOP_GatherCmp:
   case IntrinsicOp::MOP_GatherRaw:
+  case IntrinsicOp::MOP_GatherLevel:
+  case IntrinsicOp::MOP_GatherCmpLevel:
+  case IntrinsicOp::MOP_GatherRawLevel:
     ch = GatherHelper::GatherChannel::GatherAll;
     break;
   case IntrinsicOp::MOP_GatherRed:
   case IntrinsicOp::MOP_GatherCmpRed:
+  case IntrinsicOp::MOP_GatherLevelRed:
+  case IntrinsicOp::MOP_GatherCmpLevelRed:
     ch = GatherHelper::GatherChannel::GatherRed;
     break;
   case IntrinsicOp::MOP_GatherGreen:
   case IntrinsicOp::MOP_GatherCmpGreen:
+  case IntrinsicOp::MOP_GatherLevelGreen:
+  case IntrinsicOp::MOP_GatherCmpLevelGreen:
     ch = GatherHelper::GatherChannel::GatherGreen;
     break;
   case IntrinsicOp::MOP_GatherBlue:
   case IntrinsicOp::MOP_GatherCmpBlue:
+  case IntrinsicOp::MOP_GatherLevelBlue:
+  case IntrinsicOp::MOP_GatherCmpLevelBlue:
     ch = GatherHelper::GatherChannel::GatherBlue;
     break;
   case IntrinsicOp::MOP_GatherAlpha:
   case IntrinsicOp::MOP_GatherCmpAlpha:
+  case IntrinsicOp::MOP_GatherLevelAlpha:
+  case IntrinsicOp::MOP_GatherCmpLevelAlpha:
     ch = GatherHelper::GatherChannel::GatherAlpha;
     break;
   default:
@@ -4010,6 +4040,48 @@ Value *TranslateGather(CallInst *CI, IntrinsicOp IOP, OP::OpCode opcode,
     GenerateDxilGather(CI, F, gatherArgs, gatherHelper, hlslOP);
     break;
   }
+  case OP::OpCode::TextureGatherLevel: {
+    Value *gatherArgs[] = {opArg, gatherHelper.texHandle,
+                           gatherHelper.samplerHandle,
+                           // Coord.
+                           gatherHelper.coord[0], gatherHelper.coord[1],
+                           gatherHelper.coord[2], gatherHelper.coord[3],
+                           // Offset.
+                           gatherHelper.offset[0], gatherHelper.offset[1],
+                           // Channel.
+                           channelArg,
+                           // LOD.
+                           gatherHelper.lod};
+    GenerateDxilGather(CI, F, gatherArgs, gatherHelper, hlslOP);
+  } break;
+  case OP::OpCode::TextureGatherCmpLevel: {
+    Value *gatherArgs[] = {opArg, gatherHelper.texHandle,
+                           gatherHelper.samplerHandle,
+                           // Coord.
+                           gatherHelper.coord[0], gatherHelper.coord[1],
+                           gatherHelper.coord[2], gatherHelper.coord[3],
+                           // Offset.
+                           gatherHelper.offset[0], gatherHelper.offset[1],
+                           // Channel.
+                           channelArg,
+                           // CmpVal.
+                           gatherHelper.special,
+                           // LOD.
+                           gatherHelper.lod};
+    GenerateDxilGather(CI, F, gatherArgs, gatherHelper, hlslOP);
+  } break;
+  case OP::OpCode::TextureGatherRawLevel: {
+    Value *gatherArgs[] = {opArg, gatherHelper.texHandle,
+                           gatherHelper.samplerHandle,
+                           // Coord.
+                           gatherHelper.coord[0], gatherHelper.coord[1],
+                           gatherHelper.coord[2], gatherHelper.coord[3],
+                           // Offset.
+                           gatherHelper.offset[0], gatherHelper.offset[1],
+                           // LOD.
+                           gatherHelper.lod};
+    GenerateDxilGather(CI, F, gatherArgs, gatherHelper, hlslOP);
+  } break;
   default:
     DXASSERT(0, "invalid opcode for Gather");
     break;
@@ -8018,6 +8090,30 @@ constexpr IntrinsicLower gLowerTable[] = {
     {IntrinsicOp::IOP_Dx__builtin_LinAlg_VectorAccumulateToDescriptor,
      TranslateLinAlgVectorAccumulateToDescriptor,
      DXIL::OpCode::LinAlgVectorAccumulateToDescriptor},
+
+    // PROPOSAL-FORK: GatherLevel.
+    {IntrinsicOp::MOP_GatherCmpLevel, TranslateGather,
+     DXIL::OpCode::TextureGatherCmpLevel},
+    {IntrinsicOp::MOP_GatherCmpLevelAlpha, TranslateGather,
+     DXIL::OpCode::TextureGatherCmpLevel},
+    {IntrinsicOp::MOP_GatherCmpLevelBlue, TranslateGather,
+     DXIL::OpCode::TextureGatherCmpLevel},
+    {IntrinsicOp::MOP_GatherCmpLevelGreen, TranslateGather,
+     DXIL::OpCode::TextureGatherCmpLevel},
+    {IntrinsicOp::MOP_GatherCmpLevelRed, TranslateGather,
+     DXIL::OpCode::TextureGatherCmpLevel},
+    {IntrinsicOp::MOP_GatherLevel, TranslateGather,
+     DXIL::OpCode::TextureGatherLevel},
+    {IntrinsicOp::MOP_GatherLevelAlpha, TranslateGather,
+     DXIL::OpCode::TextureGatherLevel},
+    {IntrinsicOp::MOP_GatherLevelBlue, TranslateGather,
+     DXIL::OpCode::TextureGatherLevel},
+    {IntrinsicOp::MOP_GatherLevelGreen, TranslateGather,
+     DXIL::OpCode::TextureGatherLevel},
+    {IntrinsicOp::MOP_GatherLevelRed, TranslateGather,
+     DXIL::OpCode::TextureGatherLevel},
+    {IntrinsicOp::MOP_GatherRawLevel, TranslateGather,
+     DXIL::OpCode::TextureGatherRawLevel},
 };
 constexpr size_t NumLowerTableEntries =
     sizeof(gLowerTable) / sizeof(gLowerTable[0]);

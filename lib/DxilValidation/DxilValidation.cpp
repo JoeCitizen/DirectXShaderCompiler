@@ -537,6 +537,44 @@ static void ValidateGather(CallInst *CI, Value *SrvHandle, Value *SamplerHandle,
   }
 }
 
+// PROPOSAL-FORK: GatherLevel. The explicit-LOD gathers have the base gather's
+// rules, plus: offsets are reserved (undef or 0), the channel is an immediate
+// in [0, 3], and the raw form only takes Texture2D and Texture2DArray.
+static void ValidateGatherLevel(CallInst *CI, Value *SrvHandle,
+                                Value *SamplerHandle, ArrayRef<Value *> Coords,
+                                ArrayRef<Value *> Offsets, Value *Channel,
+                                bool IsSampleC, bool IsRaw,
+                                ValidationContext &ValCtx) {
+  ValidateGather(CI, SrvHandle, SamplerHandle, Coords, Offsets, IsSampleC,
+                 ValCtx);
+
+  for (Value *Offset : Offsets) {
+    if (isa<UndefValue>(Offset))
+      continue;
+    ConstantInt *C = dyn_cast<ConstantInt>(Offset);
+    if (!C || !C->isZero())
+      ValCtx.EmitInstrError(CI, ValidationRule::InstrGatherLevelOffset);
+  }
+
+  if (Channel) {
+    ConstantInt *C = dyn_cast<ConstantInt>(Channel);
+    if (!C || C->getZExtValue() > 3)
+      ValCtx.EmitInstrError(CI, ValidationRule::InstrGatherLevelChannel);
+  }
+
+  if (IsRaw) {
+    DXIL::ComponentType CompTy;
+    DXIL::ResourceClass ResClass;
+    DXIL::ResourceKind ResKind =
+        GetResourceKindAndCompTy(SrvHandle, CompTy, ResClass, ValCtx);
+    if (ResClass == DXIL::ResourceClass::SRV &&
+        ResKind != DXIL::ResourceKind::Texture2D &&
+        ResKind != DXIL::ResourceKind::Texture2DArray)
+      ValCtx.EmitInstrError(CI,
+                            ValidationRule::InstrResourceKindForGatherRawLevel);
+  }
+}
+
 static unsigned StoreValueToMask(ArrayRef<Value *> Vals) {
   unsigned Mask = 0;
   for (unsigned I = 0; I < 4; I++) {
@@ -2475,6 +2513,33 @@ static void ValidateResourceDxilOp(CallInst *CI, DXIL::OpCode Opcode,
                    {Gather.get_offset0(), Gather.get_offset1()},
                    /*IsSampleC*/ true, ValCtx);
   } break;
+  case DXIL::OpCode::TextureGatherLevel: {
+    DxilInst_TextureGatherLevel Gather(CI);
+    ValidateGatherLevel(CI, Gather.get_srv(), Gather.get_sampler(),
+                        {Gather.get_coord0(), Gather.get_coord1(),
+                         Gather.get_coord2(), Gather.get_coord3()},
+                        {Gather.get_offset0(), Gather.get_offset1()},
+                        Gather.get_channel(), /*IsSampleC*/ false,
+                        /*IsRaw*/ false, ValCtx);
+  } break;
+  case DXIL::OpCode::TextureGatherCmpLevel: {
+    DxilInst_TextureGatherCmpLevel Gather(CI);
+    ValidateGatherLevel(CI, Gather.get_srv(), Gather.get_sampler(),
+                        {Gather.get_coord0(), Gather.get_coord1(),
+                         Gather.get_coord2(), Gather.get_coord3()},
+                        {Gather.get_offset0(), Gather.get_offset1()},
+                        Gather.get_channel(), /*IsSampleC*/ true,
+                        /*IsRaw*/ false, ValCtx);
+  } break;
+  case DXIL::OpCode::TextureGatherRawLevel: {
+    DxilInst_TextureGatherRawLevel Gather(CI);
+    ValidateGatherLevel(CI, Gather.get_srv(), Gather.get_sampler(),
+                        {Gather.get_coord0(), Gather.get_coord1(),
+                         Gather.get_coord2(), Gather.get_coord3()},
+                        {Gather.get_offset0(), Gather.get_offset1()},
+                        /*Channel*/ nullptr, /*IsSampleC*/ false,
+                        /*IsRaw*/ true, ValCtx);
+  } break;
   case DXIL::OpCode::Sample: {
     DxilInst_Sample Sample(CI);
     ValidateSampleInst(
@@ -3046,6 +3111,9 @@ static void ValidateDxilOperationCallInProfile(CallInst *CI,
   case DXIL::OpCode::CalculateLOD:
   case DXIL::OpCode::TextureGather:
   case DXIL::OpCode::TextureGatherCmp:
+  case DXIL::OpCode::TextureGatherLevel:
+  case DXIL::OpCode::TextureGatherCmpLevel:
+  case DXIL::OpCode::TextureGatherRawLevel:
   case DXIL::OpCode::Sample:
   case DXIL::OpCode::SampleCmp:
   case DXIL::OpCode::SampleCmpLevel:
