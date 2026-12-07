@@ -349,6 +349,15 @@ const unsigned kGatherCmpSampleOffsetArgIndex = 6;
 const unsigned kGatherCmpStatusWithSampleOffsetArgIndex = 9;
 const unsigned kGatherCmpCubeStatusArgIndex = 5;
 
+// GatherLevel and GatherRawLevel.
+const unsigned kGatherLevelLODArgIndex = 4;
+const unsigned kGatherLevelStatusArgIndex = 5;
+
+// GatherCmpLevel.
+const unsigned kGatherCmpLevelCmpValArgIndex = 4;
+const unsigned kGatherCmpLevelLODArgIndex = 5;
+const unsigned kGatherCmpLevelStatusArgIndex = 6;
+
 // WriteSamplerFeedback.
 const unsigned kWriteSamplerFeedbackSampledArgIndex = 2;
 const unsigned kWriteSamplerFeedbackSamplerArgIndex = 3;

@@ -223,6 +223,9 @@ public:
   void SetLinearAlgebra(bool flag) { m_bLinearAlgebra = flag; }
   bool GetLinearAlgebra() const { return m_bLinearAlgebra; }
 
+  void SetGatherLevel(bool flag) { m_bGatherLevel = flag; }
+  bool GetGatherLevel() const { return m_bGatherLevel; }
+
 private:
   // Bit: 0
   unsigned
@@ -368,7 +371,13 @@ private:
   // Bit: 41
   unsigned m_bLinearAlgebra : 1; // SHADER_FEATURE_LINEAR_ALGEBRA
 
-  uint32_t m_align1 : 22; // align to 64 bit.
+  uint32_t m_align1 : 21; // align to 64 bit.
+
+  // PROPOSAL-FORK: fork flags take bits top-down from bit 63 so they never
+  // collide with upstream's bottom-up allocation; shrink m_align1 when either
+  // side adds a flag. See fork/GATING.md.
+  // Bit: 63
+  unsigned m_bGatherLevel : 1; // ShaderFeatureInfo_GatherLevel
 };
 
 } // namespace hlsl

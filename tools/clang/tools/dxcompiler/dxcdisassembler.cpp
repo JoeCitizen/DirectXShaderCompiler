@@ -372,6 +372,9 @@ void PrintFeatureInfo(const DxilShaderFeatureInfo *pFeatureInfo,
     if (featureFlags & (((uint64_t)1) << i))
       OS << comment << "       " << g_pFeatureInfoNames[i] << "\n";
   }
+  // PROPOSAL-FORK: fork features use bits outside ShaderFeatureInfoCount.
+  if (featureFlags & ShaderFeatureInfo_GatherLevel)
+    OS << comment << "       Gather with explicit LOD\n";
   OS << comment << "\n";
 
   uint64_t optFeatureFlags = featureFlags >> OptFeatureInfoShift;

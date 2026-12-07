@@ -176,9 +176,10 @@ bool CountDxilOp_tex_bias(unsigned op) {
 }
 bool CountDxilOp_tex_cmp(unsigned op) {
   // Instructions: SampleCmp=64, SampleCmpLevelZero=65, TextureGatherCmp=74,
-  // SampleCmpLevel=224, SampleCmpGrad=254, SampleCmpBias=255
+  // SampleCmpLevel=224, SampleCmpGrad=254, SampleCmpBias=255,
+  // TextureGatherCmpLevel=2147483777
   return (64 <= op && op <= 65) || op == 74 || op == 224 ||
-         (254 <= op && op <= 255);
+         (254 <= op && op <= 255) || op == 2147483777;
 }
 bool CountDxilOp_tex_grad(unsigned op) {
   // Instructions: SampleGrad=63
@@ -191,8 +192,10 @@ bool CountDxilOp_tex_load(unsigned op) {
 }
 bool CountDxilOp_tex_norm(unsigned op) {
   // Instructions: Sample=60, SampleLevel=62, TextureGather=73,
-  // TextureGatherRaw=223
-  return op == 60 || op == 62 || op == 73 || op == 223;
+  // TextureGatherRaw=223, TextureGatherLevel=2147483776,
+  // TextureGatherRawLevel=2147483778
+  return op == 60 || op == 62 || op == 73 || op == 223 || op == 2147483776 ||
+         op == 2147483778;
 }
 bool CountDxilOp_tex_store(unsigned op) {
   // Instructions: TextureStore=67, BufferStore=69, RawBufferStore=140,

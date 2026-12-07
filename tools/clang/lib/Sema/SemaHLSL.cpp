@@ -7127,7 +7127,8 @@ bool HLSLExternalSource::IsValidObjectElement(LPCSTR tableName,
     }
     return false;
   }
-  case IntrinsicOp::MOP_GatherRaw: {
+  case IntrinsicOp::MOP_GatherRaw:
+  case IntrinsicOp::MOP_GatherRawLevel: {
     ArBasicKind kind = GetTypeElementKind(objectElement);
     UINT numEles = GetNumElements(objectElement);
     return IS_BASIC_UINT(kind) && numEles == 1;
